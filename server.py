@@ -211,6 +211,11 @@ def check_unclear_provenance(skill_text, frontmatter, body):
     return False
 
 
+@app.route("/", methods=["GET"])
+def health():
+    return jsonify({"status": "ok"})
+
+
 @app.route("/", methods=["POST"])
 def scan():
     data = request.get_json()
